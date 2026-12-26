@@ -1,88 +1,120 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
 
   <title>MARIA ORCIUOLI</title>
-  <meta name="description" content="Maria Orciuoli is an Italian artist working with installation, performance, and video.">
 
-  <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="shortcut icon" href="images/favicon.png">
+  <meta name="description"
+        content="Maria Orciuoli is an Italian artist working with installation, performance, and video.">
+
+  <meta name="google-site-verification"
+        content="3KoS5izG_c7LWpFEaSSB2zPvKuyvBVEH7KuR3AvzQOw">
+
+  <link rel="icon" type="image/png"
+        href="images/favicon.png">
 
   <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       height: 100%;
-      background: #ffffff;
-      color: #111111;
-      font-family: Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      background: #000000;
     }
 
-    .anchor {
-      position: absolute;
-      top: 60px;
-      left: 60px;
+    video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 
-    h1 {
-      margin: 0 0 40px 0;
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 2px;
-    }
-
-    .links a {
-      display: block;
-      margin-bottom: 12px;
+    .contact {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: white;
+      z-index: 10;
+      mix-blend-mode: difference;
       text-decoration: none;
-      color: inherit;
-      font-size: 16px;
     }
 
-    .links a:hover {
-      opacity: 0.4;
+    .contact::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
     }
 
-    /* Mobile: centered but still white */
-    @media (max-width: 768px) {
-      .anchor {
-        position: static;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-      }
-
-      h1 {
-        font-size: 34px;
-        margin: 0 0 36px 0;
-      }
-
-      .links a {
-        font-size: 18px;
-        margin-bottom: 14px;
-      }
+    .contact:hover {
+      opacity: 0.5;
     }
+
   </style>
-<meta name="google-site-verification" content="3KoS5izG_c7LWpFEaSSB2zPvKuyvBVEH7KuR3AvzQOw" />
+
 </head>
 
 <body>
-  <div class="anchor">
-        <!-- /><h1>MARIA ORCIUOLI</h1>-->
-    <div class="links">
-     <!--<a href="portfolio.pdf">Portfolio</a>-->
-      <a href="mailto:maria.orciuoli@gmail.com">contact</a>
-      <!--
-      <a href="https://docs.google.com/document/d/1n_g0ns4ht0_ohI_cftDlGG0ut8FJ8KcZ69vJAhSQpbI/edit?usp=sharing">+</a>
-      -->
-    </div>
-  </div>
+
+  <video id="level"
+         autoplay
+         muted
+         loop
+         playsinline
+         preload="auto"
+         aria-label="Video artwork">
+
+    <source src="level.mp4" type="video/mp4">
+
+  </video>
+
+  <a class="contact"
+     href="mailto:maria.orciuoli@gmail.com"
+     aria-label="Contact">
+  </a>
+
+  <script>
+    const video = document.getElementById("level");
+
+    function togglePlayback() {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    }
+
+    video.addEventListener("click", togglePlayback);
+
+    document.addEventListener("keydown", event => {
+      if (event.code === "Space" &&
+          event.target === document.body) {
+        event.preventDefault();
+        togglePlayback();
+      }
+    });
+  </script>
+
 </body>
+
 </html>
